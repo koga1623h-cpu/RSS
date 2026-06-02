@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>販売店ラウンド 商談キット</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c2620;--ink-soft:#4a574e;
+    --paper:#f4efe4;--paper-2:#ebe4d4;--card:#fbf8f1;--line:#ddd3c0;
+    --pine:#1f5d4c;--pine-deep:#15473a;
+    --amber:#c8761b;--amber-soft:#fbeed8;--amber-line:#e7b878;
+    --clay:#b04a2f;--clay-soft:#f7e3da;
+    --slate:#3f5566;--slate-soft:#e1e8ec;
+    --green:#2f7a52;--green-soft:#e3f0e6;
+    --red:#b23a2e;--red-soft:#f7e1de;
+    --shadow:0 1px 2px rgba(28,38,32,.06),0 8px 24px rgba(28,38,32,.07);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:"Zen Kaku Gothic New",sans-serif;
+    background:radial-gradient(120% 80% at 50% -10%,#fbf7ec 0%,var(--paper) 45%,var(--paper-2) 100%);
+    color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;padding-bottom:90px;min-height:100vh;}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");}
+  .wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:0 16px;}
+
+  header{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,var(--pine-deep),var(--pine));
+    color:#f4efe4;padding:calc(env(safe-area-inset-top) + 15px) 16px 0;box-shadow:0 6px 20px rgba(21,71,58,.28);}
+  .head-inner{max-width:560px;margin:0 auto;}
+  .kicker{font-size:11px;letter-spacing:.26em;text-transform:uppercase;opacity:.72;font-weight:700;}
+  h1{font-family:"Shippori Mincho",serif;font-weight:800;font-size:20px;letter-spacing:.02em;margin-top:3px;line-height:1.3;}
+  .sub{font-size:12px;opacity:.8;margin-top:4px;}
+  /* tabs */
+  .tabs{display:flex;gap:1px;margin-top:13px;}
+  .tab{flex:1;text-align:center;font-family:inherit;font-size:12px;font-weight:700;color:rgba(244,239,228,.7);
+    background:transparent;border:none;cursor:pointer;padding:10px 1px 11px;position:relative;letter-spacing:0;transition:color .2s;}
+  .tab.active{color:#fff;}
+  .tab.active::after{content:"";position:absolute;left:10%;right:10%;bottom:0;height:3px;border-radius:3px 3px 0 0;
+    background:linear-gradient(90deg,#f2c879,#e7a948);}
+  .tab .t-sub{display:block;font-size:8px;font-weight:500;opacity:.6;letter-spacing:.04em;margin-top:1px;text-transform:uppercase;}
+
+  .view{display:none;}
+  .view.active{display:block;animation:fade .35s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:14px 16px;margin-top:18px;box-shadow:var(--shadow);font-size:13.5px;color:var(--ink-soft);}
+  .intro b{color:var(--pine);font-weight:700;}
+
+  /* ===== shared accordion ===== */
+  /* segmented toggle (script audience switch) */
+  .seg{display:flex;gap:4px;margin-top:13px;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:4px;}
+  .seg button{flex:1;font-family:inherit;font-size:13px;font-weight:700;color:var(--ink-soft);background:transparent;border:none;
+    cursor:pointer;padding:9px 4px;border-radius:9px;transition:all .2s;letter-spacing:.02em;}
+  .seg button .ss{display:block;font-size:9.5px;font-weight:500;opacity:.7;margin-top:1px;letter-spacing:.04em;}
+  .seg button.on{background:var(--pine);color:#f4efe4;box-shadow:0 2px 8px rgba(21,71,58,.25);}
+  .seg button.on .ss{opacity:.8;}
+
+  .acc{margin-top:14px;display:flex;flex-direction:column;gap:11px;}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;}
+  .item.key{border-color:var(--amber-line);box-shadow:0 1px 2px rgba(28,38,32,.06),0 10px 26px rgba(200,118,27,.14);}
+  .i-head{display:flex;align-items:center;gap:12px;padding:14px 15px;cursor:pointer;user-select:none;}
+  .num{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+    font-family:"Shippori Mincho",serif;font-weight:800;font-size:19px;background:var(--pine);color:#f4efe4;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18);}
+  .key .num{background:linear-gradient(135deg,var(--amber),#a85c12);}
+  .i-titles{flex:1;min-width:0;}
+  .t-ja{font-family:"Shippori Mincho",serif;font-weight:700;font-size:16px;line-height:1.35;letter-spacing:.02em;}
+  .t-ja .small{font-weight:500;font-size:12.5px;color:var(--ink-soft);}
+  .t-en{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);opacity:.8;font-weight:500;margin-top:1px;}
+  .badge{flex:none;font-size:10px;font-weight:900;letter-spacing:.08em;color:#fff;background:var(--amber);padding:3px 8px;border-radius:99px;box-shadow:0 2px 6px rgba(200,118,27,.3);}
+  .chev{flex:none;width:19px;height:19px;color:var(--ink-soft);transition:transform .35s cubic-bezier(.4,0,.2,1);opacity:.55;}
+  .item.open .chev{transform:rotate(180deg);}
+  .panel{max-height:0;overflow:hidden;transition:max-height .42s cubic-bezier(.4,0,.2,1);}
+  .panel-in{padding:0 15px 16px;}
+
+  .aim{display:flex;gap:8px;font-size:12.5px;color:var(--ink-soft);background:var(--paper);border-radius:10px;
+    padding:9px 11px;margin-bottom:13px;border-left:3px solid var(--pine);}
+  .key .aim{border-left-color:var(--amber);background:var(--amber-soft);}
+  .aim .lbl{font-weight:700;color:var(--pine);flex:none;}.key .aim .lbl{color:var(--amber);}
+  ul.lines{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  li.line{display:flex;gap:11px;align-items:flex-start;cursor:pointer;padding:11px 12px;border-radius:12px;background:#fff;border:1px solid var(--line);transition:.2s;}
+  li.line:active{transform:scale(.99);}
+  .box{flex:none;width:21px;height:21px;border-radius:7px;border:2px solid var(--line);margin-top:1px;display:grid;place-items:center;transition:all .2s;background:#fff;}
+  .box svg{width:13px;height:13px;stroke:#fff;stroke-width:3.4;fill:none;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .25s;}
+  li.line.done .box{background:var(--pine);border-color:var(--pine);}.key li.line.done .box{background:var(--amber);border-color:var(--amber);}
+  li.line.done .box svg{stroke-dashoffset:0;}
+  li.line.done .txt{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:rgba(74,87,78,.4);}
+  .txt{font-size:14px;line-height:1.6;}
+  .txt .rl{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--slate);padding:1px 7px;border-radius:99px;margin-right:6px;vertical-align:1px;letter-spacing:.03em;}
+  .note{display:flex;gap:9px;font-size:12.5px;color:var(--pine-deep);font-weight:500;background:rgba(31,93,76,.07);border-radius:10px;padding:9px 11px;margin-top:9px;}
+  .note .ar{font-weight:900;color:var(--pine);}.key .note{color:#8a4f0e;background:rgba(200,118,27,.1);}.key .note .ar{color:var(--amber);}
+  .obj{display:flex;flex-direction:column;gap:9px;}
+  .obj .row{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;}
+  .obj .q{font-weight:700;font-size:13.5px;}.obj .q::before{content:"Q ";color:var(--amber);font-family:"Shippori Mincho",serif;}
+  .obj .a{font-size:13px;color:var(--ink-soft);margin-top:4px;}.obj .a::before{content:"→ ";color:var(--pine);font-weight:800;}
+
+  /* ===== risk view ===== */
+  .balance{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:16px;}
+  .pan{border-radius:16px;padding:15px 14px;box-shadow:var(--shadow);}
+  .pan.save{background:var(--card);border:1px solid var(--line);}
+  .pan.lose{background:linear-gradient(165deg,#fff,var(--red-soft));border:1px solid #e6b6ae;}
+  .pan h3{font-family:"Shippori Mincho",serif;font-size:14px;font-weight:700;letter-spacing:.02em;}
+  .pan .tag{font-size:10.5px;font-weight:700;letter-spacing:.04em;margin-top:3px;}
+  .pan.save .tag{color:var(--pine);}.pan.lose .tag{color:var(--red);}
+  .pan .big{font-family:"Shippori Mincho",serif;font-weight:800;line-height:1.1;margin:11px 0 3px;}
+  .pan.save .big{font-size:25px;color:var(--ink);}
+  .pan.lose .big{font-size:25px;color:var(--red);}
+  .pan .cap{font-size:11.5px;color:var(--ink-soft);line-height:1.5;}
+  .vs{text-align:center;font-family:"Shippori Mincho",serif;font-weight:800;color:var(--ink-soft);font-size:13px;letter-spacing:.2em;margin:14px 0 2px;opacity:.7;}
+
+  .stats{margin-top:14px;display:flex;flex-direction:column;gap:10px;}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;box-shadow:var(--shadow);
+    display:flex;align-items:baseline;gap:13px;}
+  .stat .v{font-family:"Shippori Mincho",serif;font-weight:800;font-size:23px;color:var(--red);flex:none;line-height:1;white-space:nowrap;}
+  .stat .v.pine{color:var(--pine);}
+  .stat .d{font-size:12.5px;color:var(--ink-soft);line-height:1.5;}
+  .stat .d b{color:var(--ink);font-weight:700;}
+
+  .usebox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;margin-top:15px;box-shadow:var(--shadow);}
+  .usebox h3{font-family:"Shippori Mincho",serif;font-size:14px;font-weight:700;margin-bottom:10px;letter-spacing:.03em;}
+  .usebox .u{display:flex;gap:11px;margin-top:11px;}
+  .usebox .u:first-of-type{margin-top:0;}
+  .usebox .un{flex:none;width:24px;height:24px;border-radius:8px;background:var(--pine);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;}
+  .usebox .ut{font-size:13.5px;line-height:1.6;}.usebox .ut b{color:var(--pine);font-weight:700;}
+  .src{font-size:10.5px;color:var(--ink-soft);opacity:.7;margin-top:12px;line-height:1.5;}
+
+  /* ===== budget view ===== */
+  .pots{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:16px;}
+  .pot{border-radius:16px;padding:14px;box-shadow:var(--shadow);}
+  .pot.flow{background:var(--card);border:1px solid var(--line);}
+  .pot.stock{background:linear-gradient(165deg,#fff,var(--green-soft));border:1px solid #bcd9c4;}
+  .pot .pk{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;}
+  .pot.flow .pk{color:var(--ink-soft);}.pot.stock .pk{color:var(--green);}
+  .pot h3{font-family:"Shippori Mincho",serif;font-size:15px;font-weight:700;margin:4px 0 6px;}
+  .pot p{font-size:11.5px;color:var(--ink-soft);line-height:1.55;}
+  .pot .hit{display:inline-block;margin-top:8px;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:99px;}
+  .pot.flow .hit{background:var(--red-soft);color:var(--red);}
+  .pot.stock .hit{background:var(--green-soft);color:var(--green);}
+
+  .cal{margin-top:16px;position:relative;padding-left:6px;}
+  .cal::before{content:"";position:absolute;left:21px;top:8px;bottom:8px;width:2px;background:var(--line);}
+  .qt{position:relative;padding:0 0 14px 44px;}
+  .qt:last-child{padding-bottom:0;}
+  .qt .mk{position:absolute;left:8px;top:2px;width:30px;height:30px;border-radius:50%;background:var(--card);border:2px solid var(--pine);
+    display:grid;place-items:center;font-size:14px;z-index:1;}
+  .qt.hot .mk{border-color:var(--amber);background:var(--amber-soft);}
+  .qt .qbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow);}
+  .qt.hot .qbox{border-color:var(--amber-line);box-shadow:0 1px 2px rgba(28,38,32,.06),0 8px 20px rgba(200,118,27,.13);}
+  .qt .qh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .qt .mon{font-family:"Shippori Mincho",serif;font-weight:800;font-size:15px;}
+  .qt .ph{font-size:11px;color:var(--ink-soft);}
+  .qt .hotb{font-size:9.5px;font-weight:900;letter-spacing:.06em;color:#fff;background:var(--amber);padding:2px 7px;border-radius:99px;}
+  .qt .qd{font-size:13px;line-height:1.62;margin-top:7px;color:var(--ink);}
+  .qt .qd b{color:var(--pine);font-weight:700;}
+  .qt.hot .qd b{color:var(--amber);}
+
+  .chain{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;margin-top:15px;box-shadow:var(--shadow);}
+  .chain h3{font-family:"Shippori Mincho",serif;font-size:14px;font-weight:700;margin-bottom:9px;letter-spacing:.03em;}
+  .chain .flow2{display:flex;align-items:center;gap:8px;font-size:12.5px;flex-wrap:wrap;}
+  .chain .node{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-weight:700;}
+  .chain .node small{display:block;font-weight:400;font-size:10.5px;color:var(--ink-soft);}
+  .chain .arr{color:var(--pine);font-weight:900;}
+  .chain .cnote{font-size:12px;color:var(--ink-soft);margin-top:10px;line-height:1.6;}
+
+  /* ===== mental view (editable) ===== */
+  .edithint{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--amber);
+    background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:12px;padding:10px 13px;margin-top:18px;}
+  .medit{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;margin-top:12px;box-shadow:var(--shadow);}
+  .medit h3{font-family:"Shippori Mincho",serif;font-size:15px;font-weight:700;letter-spacing:.02em;display:flex;align-items:center;gap:8px;}
+  .medit h3 .ic{font-size:17px;}
+  .medit .pen{margin-left:auto;font-size:10px;font-weight:700;color:var(--ink-soft);opacity:.55;letter-spacing:.04em;}
+  .editable{outline:none;border:1.5px dashed transparent;border-radius:11px;padding:7px 10px;margin-top:9px;transition:all .2s;cursor:text;}
+  .editable:hover{border-color:var(--line);}
+  .editable:focus{border-color:var(--amber-line);background:#fff;box-shadow:0 0 0 3px rgba(200,118,27,.1);}
+  .editable ul{margin:0;padding-left:19px;}
+  .editable li{margin:5px 0;font-size:14px;line-height:1.65;}
+  .editable p{font-size:14px;line-height:1.7;margin:5px 0;}
+  .editable.free{min-height:74px;color:var(--ink);}
+  .mreset{display:inline-flex;align-items:center;gap:6px;margin-top:15px;background:transparent;border:none;
+    font-family:inherit;font-size:12.5px;font-weight:700;color:var(--ink-soft);cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
+  .mreset:active{transform:scale(.97);}
+  .toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(18px);background:var(--pine-deep);color:#f4efe4;
+    padding:9px 18px;border-radius:99px;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:all .3s cubic-bezier(.2,.7,.3,1);
+    z-index:50;box-shadow:0 10px 26px rgba(0,0,0,.22);display:flex;align-items:center;gap:7px;}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  /* ===== role view ===== */
+  .map{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;margin-top:14px;box-shadow:var(--shadow);}
+  .map h2{font-family:"Shippori Mincho",serif;font-size:14px;font-weight:700;margin-bottom:11px;letter-spacing:.04em;}
+  .roles{display:flex;flex-direction:column;gap:8px;}
+  .role-leg{display:flex;align-items:center;gap:10px;font-size:12.5px;}
+  .dot{width:11px;height:11px;border-radius:99px;flex:none;}
+  .routes{margin-top:13px;padding-top:13px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--ink-soft);line-height:1.8;}
+  .routes b{color:var(--pine);}
+  .person{border-left:5px solid var(--pine);}
+  .p-emoji{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:20px;background:var(--paper);}
+  .p-name{font-family:"Shippori Mincho",serif;font-weight:700;font-size:15.5px;line-height:1.3;}
+  .p-axis{font-size:12px;color:var(--ink-soft);margin-top:2px;}.p-axis b{color:var(--ink);font-weight:700;}
+  .r-badge{flex:none;font-size:10px;font-weight:900;letter-spacing:.05em;color:#fff;padding:3px 9px;border-radius:99px;}
+  .block{margin-top:12px;}
+  .b-lbl{display:inline-flex;font-size:11px;font-weight:900;letter-spacing:.08em;padding:3px 9px;border-radius:7px;margin-bottom:7px;}
+  .b-worry .b-lbl{background:var(--slate-soft);color:var(--slate);}
+  .b-card .b-lbl{background:var(--green-soft);color:var(--green);}
+  .b-ng .b-lbl{background:var(--red-soft);color:var(--red);}
+  ul.pts{list-style:none;display:flex;flex-direction:column;gap:6px;}
+  ul.pts li{position:relative;padding-left:16px;font-size:13.5px;line-height:1.6;}
+  ul.pts li::before{content:"";position:absolute;left:2px;top:10px;width:5px;height:5px;border-radius:99px;background:var(--ink-soft);opacity:.5;}
+  .b-card ul.pts li::before{background:var(--green);opacity:.9;}
+  .b-ng .ng{font-size:13.5px;line-height:1.6;color:#7a2b22;background:var(--red-soft);border-radius:10px;padding:9px 11px;}
+
+  .reminder{margin-top:18px;background:linear-gradient(135deg,var(--pine-deep),var(--pine));color:#f4efe4;border-radius:18px;padding:18px;box-shadow:0 12px 30px rgba(21,71,58,.25);}
+  .reminder .r-k{font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.7;font-weight:700;}
+  .reminder p{font-size:14px;margin-top:7px;line-height:1.75;}
+  .reminder b{color:#f2c879;font-family:"Shippori Mincho",serif;font-weight:700;}
+  .foot{text-align:center;font-size:11px;color:var(--ink-soft);opacity:.6;margin:18px 0 4px;}
+
+  .reset-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px 16px calc(env(safe-area-inset-bottom) + 12px);
+    background:linear-gradient(180deg,rgba(244,239,228,0),var(--paper) 38%);display:flex;justify-content:center;}
+  .reset{background:var(--card);border:1px solid var(--line);color:var(--ink-soft);font-family:inherit;font-size:13px;font-weight:700;
+    padding:11px 22px;border-radius:99px;box-shadow:var(--shadow);cursor:pointer;display:none;align-items:center;gap:7px;}
+  .reset.show{display:inline-flex;}
+  .reset:active{transform:scale(.97);}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <div class="kicker">販売店ラウンド · 商談キット</div>
+    <h1>定期ラウンド 提案ツール</h1>
+    <div class="sub">医療用ベッド保守／販売店チャネル用 ・ 社内資料</div>
+    <div class="tabs">
+      <button class="tab active" data-v="script">台本<span class="t-sub">RSS</span></button>
+      <button class="tab" data-v="risk">リスク<span class="t-sub">¥vs事故</span></button>
+      <button class="tab" data-v="role">役割別<span class="t-sub">5者</span></button>
+      <button class="tab" data-v="budget">予算<span class="t-sub">暦</span></button>
+      <button class="tab" data-v="mental">メンタル<span class="t-sub">心</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ===== SCRIPT ===== -->
+  <section class="view active" id="v-script">
+    <div class="seg" id="scriptSeg">
+      <button class="on" data-m="dealer">販売店向け<span class="ss">代理店に持たせる</span></button>
+      <button data-m="end">施設向け<span class="ss">病院・施設へ直接</span></button>
+    </div>
+    <div class="intro">いきなり<b>④の提案に飛ばない</b>。①〜③で認識を揃え、困りごとを引き出し、重要性に気づかせてから提案へ。落ちやすいのは <b>②（聞かずに喋る）</b> と <b>⑥（握らず帰る）</b>。この2つだけ暗記。</div>
+    <div class="acc" id="scriptAcc"></div>
+    <div class="acc" id="scriptAccEnd" style="display:none;"></div>
+  </section>
+
+  <!-- ===== RISK ===== -->
+  <section class="view" id="v-risk">
+    <div class="intro">浮くお金は <b>小さく・確実・今すぐ</b>。事故の損失は <b>まれ・桁違い・遅れて来る</b>。この非対称が全て。施設が買うのは確率改善ではなく、<b>賭け金の肩代わりと、事故時に説明できる立場</b>。</div>
+
+    <div class="vs">浮く ＜ 失う</div>
+    <div class="balance">
+      <div class="pan save">
+        <h3>浮く側</h3><div class="tag">汎用キャスター</div>
+        <div class="big">数千〜<br>1万円</div>
+        <div class="cap">一台あたりの差額。全ベッドで積んでも年 数万〜十数万円。今期予算で目に見える。</div>
+      </div>
+      <div class="pan lose">
+        <h3>失う側</h3><div class="tag">転倒・骨折 一件</div>
+        <div class="big">賠償＋<br>余命</div>
+        <div class="cap">入居者は医療費（目安 約147万円）と余命を賭ける。施設は安全配慮義務違反なら損害賠償・刑事・評判を負う。桁が3〜4つ違う。</div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span class="v">約147万円</span><span class="d">大腿骨頚部骨折の<b>入院中の総医療費の目安</b>（手術費 約54万円）。大半は保険・本人負担で、<b>施設が直接払う額ではない</b></span></div>
+      <div class="stat"><span class="v">賠償・刑事</span><span class="d">施設は<b>安全配慮義務違反</b>なら損害賠償。死亡事故は高額慰謝料。職員の不注意は<b>業務上過失致死</b>（5年以下の懲役・禁錮等）に問われうる</span></div>
+      <div class="stat"><span class="v">20〜30%</span><span class="d">高齢者の大腿骨近位部骨折の<b>1年死亡率</b>（80歳以上で約20%、90歳以上で約30%）。ガイドライン全体では2.6〜33%と幅がある</span></div>
+      <div class="stat"><span class="v">約2.8倍</span><span class="d">同年代に比べた<b>骨折後1年の死亡リスク</b></span></div>
+      <div class="stat"><span class="v pine">約半数</span><span class="d">受傷前に外出・歩行できていた人で<b>元の歩行に戻れる割合</b>。残りは杖・介護生活へ</span></div>
+    </div>
+
+    <div class="usebox">
+      <h3>数字の使い方（ここを外すと負ける）</h3>
+      <div class="u"><div class="un">1</div><div class="ut">論点は<b>「移乗時にブレーキが効かずベッドが動く」一点</b>に絞る。転倒一般に広げると誇張になり見抜かれる。ここはロックの信頼性と直結する数少ない実在の事故機序。</div></div>
+      <div class="u"><div class="un">2</div><div class="ut">数字は“純正が安全”の証明でなく<b>“賭け金の大きさ”の提示</b>として使う。147万は<b>入居者・保険が負う医療費</b>で施設の出費ではない。施設の実エクスポージャーは<b>賠償・刑事・評判</b>。買うのは責任の肩代わりと、監査で説明できる記録。</div></div>
+      <div class="src">出典：大腿骨頚部/転子部骨折診療ガイドライン2021（治療費・死亡率）、介護事故の安全配慮義務・損害賠償に関する弁護士解説・裁判例ほか。数値は報告により幅があり代表値・目安。施設の賠償額は過失・過失相殺・状況で大きく変動する。</div>
+    </div>
+  </section>
+
+  <!-- ===== ROLE ===== -->
+  <section class="view" id="v-role">
+    <div class="intro">窓口は購買・事務長だけじゃない。<b>生活相談員やOT/PTが起点</b>になることも多い。同じ商品でも相手の<b>評価される軸</b>が違えば刺さる場所がずれる。<b>②の最初に「この人はどの軸か」を見極める。</b></div>
+    <div class="map">
+      <h2>動かし方の地図</h2>
+      <div class="roles">
+        <div class="role-leg"><span class="dot" style="background:var(--amber)"></span><b>止める人</b>　購買担当 — 武器を渡せば味方に</div>
+        <div class="role-leg"><span class="dot" style="background:var(--pine)"></span><b>通す人</b>　事務長・施設長 — 実質の決裁者</div>
+        <div class="role-leg"><span class="dot" style="background:var(--clay)"></span><b>声で押す人</b>　看護・介護現場 — 上を突き上げる</div>
+        <div class="role-leg"><span class="dot" style="background:#2b7a8c"></span><b>ハブ</b>　生活相談員 — 現場・家族の声を上に運ぶ起点</div>
+        <div class="role-leg"><span class="dot" style="background:#5a6b3f"></span><b>専門で裏づけ</b>　OT／PT — 機能の必要性を証明</div>
+        <div class="role-leg"><span class="dot" style="background:var(--slate)"></span><b>見抜く人</b>　臨床工学技士・用度 — 盛ると失う</div>
+      </div>
+      <div class="routes">ルートは2本。<b>上から落とす</b>（施設長・事務長→現場）か<b>下から突き上げる</b>（現場・相談員・リハの声→上へ）。<b>下から突き上げる</b>の最有力がリハ職と相談員。「OTが安全上これが必要と」「相談員が家族対応で困っている」は、施設長・事務長を動かす実弾。</div>
+    </div>
+    <div class="acc" id="roleAcc"></div>
+  </section>
+
+  <!-- ===== BUDGET ===== -->
+  <section class="view" id="v-budget">
+    <div class="intro">特養は<b>予算枠に無い支出は原則できない</b>（理事会承認の範囲内でしか執行できない）。だから「渋ってる」のでなく“枠に入ってない”ことが多い。期中に動かすには補正予算という手もあるが理事会マターで時間がかかる。勝負は<b>予算編成期に滑り込むこと</b>。会計年度は4/1〜3/31。</div>
+
+    <div class="pots">
+      <div class="pot flow">
+        <div class="pk">Flow ／ 運営</div>
+        <h3>運営予算</h3>
+        <p>日々の経費。修理・消耗品はここ。年度枠が固定で伸びない。</p>
+        <span class="hit">期中の飛び込みは渋られる</span>
+      </div>
+      <div class="pot stock">
+        <div class="pk">Stock ／ 蓄え</div>
+        <h3>積立金・積立資産</h3>
+        <p>大規模修繕・設備整備に備えた蓄え。ベッド買い替えの本命の財布。崩すには理事会承認。</p>
+        <span class="hit">買い替えはここを狙う</span>
+      </div>
+    </div>
+
+    <div class="cal">
+      <div class="qt">
+        <div class="mk">🌱</div>
+        <div class="qbox">
+          <div class="qh"><span class="mon">4〜6月</span><span class="ph">期初・今期は確定済み</span></div>
+          <div class="qd">今期予算はもう動かせない。やるのは<b>情報収集と関係づくり、来期の種まき</b>。故障予測リストを渡し始め、更新候補を一緒に洗い出す。</div>
+        </div>
+      </div>
+      <div class="qt">
+        <div class="mk">🔎</div>
+        <div class="qbox">
+          <div class="qh"><span class="mon">7〜9月</span><span class="ph">夏〜初秋・ニーズ深耕</span></div>
+          <div class="qd">現場の困りごと・更新ニーズを掘る（②）。<b>長期修繕計画のたたき</b>を一緒に作る。「いつ・どれが寿命か」を見える化。</div>
+        </div>
+      </div>
+      <div class="qt hot">
+        <div class="mk">🎯</div>
+        <div class="qbox">
+          <div class="qh"><span class="mon">10〜12月</span><span class="ph">秋〜初冬・素案づくり</span><span class="hotb">最重要</span></div>
+          <div class="qd">来期予算の素案を組む時期。ここで<b>「いつ・どれを・いくらで」を数字で出し、事務長が素案に載せられる形</b>で渡す。積立崩しが要るなら理事会議題化の根拠も用意。</div>
+        </div>
+      </div>
+      <div class="qt">
+        <div class="mk">✅</div>
+        <div class="qbox">
+          <div class="qh"><span class="mon">1〜3月</span><span class="ph">期末・予算承認</span></div>
+          <div class="qd"><b>理事会で来期予算を承認（会計年度開始前＝3月まで）</b>。ここまでに素案へ入っていないと来期は買えない。決裁の最終確認。期末消化の小口があれば拾う。（決算・計算書類の評議員会承認は例年5〜6月）</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chain">
+      <h3>決裁の連鎖</h3>
+      <div class="flow2">
+        <span class="node">事務長・施設長<small>素案を作って上げる</small></span>
+        <span class="arr">→</span>
+        <span class="node">理事長・理事会<small>承認＝財布を開ける</small></span>
+      </div>
+      <div class="cnote">現場で話す相手は“上げる人”。大きな買い替えの最終決裁は法人本部・理事会。事務長に響かせて素案に入れ、理事会を通す筋書きまで描く。</div>
+    </div>
+
+    <div class="usebox">
+      <h3>故障予測リスト＝予算化ツール</h3>
+      <div class="u"><div class="un">★</div><div class="ut">社福が積立を崩す・予算化するには<b>「いつ・どれが・いくら必要か」の長期修繕計画</b>がいる。御社がそれを渡せば、相手は“お願いされて出費する”でなく<b>“計画に基づいて予算化する”</b>立場になる。</div></div>
+      <div class="u"><div class="un">◎</div><div class="ut">同じリストが、<b>販売店には訪問の口実</b>、<b>施設には理事会を通す弾</b>になる。1枚で2役。</div></div>
+      <div class="src">根拠：社会福祉法人会計基準・予算編成の実務（予算は会計年度開始前に理事長が編成し理事会が承認／積立資産の取崩しは予算計上と理事会承認が必要）。施設差・運用差あり。</div>
+    </div>
+  </section>
+
+  <!-- ===== MENTAL (editable) ===== -->
+  <section class="view" id="v-mental">
+    <div class="edithint"><span>✎</span><span>各カードはタップで書き換えOK。自分の言葉に直して使う。編集は自動で保存される。</span></div>
+
+    <div class="medit">
+      <h3><span class="ic">🫁</span>商談前の30秒<span class="pen">タップで編集</span></h3>
+      <div class="editable" contenteditable="true" data-key="before">
+        <ul>
+          <li>売りに行くんじゃない。相手の<b>困りごとを引き受け</b>に行く。</li>
+          <li>今日のゴールは契約じゃなく<b>「次の一歩」を握る</b>こと。</li>
+          <li>価格で来たら焦らず、土俵を<b>「責任と院内工数」</b>に移す。</li>
+          <li>最初に<b>相手の役割＝軸</b>を見極める（→役割別）。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="medit">
+      <h3><span class="ic">🌧️</span>断られた・折れそうな時<span class="pen">タップで編集</span></h3>
+      <div class="editable" contenteditable="true" data-key="down">
+        <ul>
+          <li>「No」は「<b>今は</b>No」。母数を踏めば確率は戻る。</li>
+          <li>失注は罰でなく<b>情報</b>。なぜ負けたかを次に回す。</li>
+          <li>自分が否定されたんじゃない。<b>タイミングが合わなかった</b>だけ。</li>
+          <li>完璧な一回より、<b>数と改善</b>。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="medit">
+      <h3><span class="ic">💰</span>価格を突かれた時<span class="pen">タップで編集</span></h3>
+      <div class="editable" contenteditable="true" data-key="price">
+        <ul>
+          <li>「高い」は<b>検討している証拠</b>。勝ち筋の入口。</li>
+          <li>値引きで応えない。<b>価値で答える</b>。</li>
+          <li><b>沈黙を恐れない</b>。相手に考える間を渡す。</li>
+          <li>部品単価でなく、<b>責任の肩代わりと手間込み</b>で見てもらう。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="medit">
+      <h3><span class="ic">✍️</span>自分の言葉<span class="pen">自由記入</span></h3>
+      <div class="editable free" contenteditable="true" data-key="own" data-ph="ここに自分用のひとこと・気合い・ジンクスを書く…"></div>
+    </div>
+
+    <div class="medit">
+      <h3><span class="ic">🎯</span>ロールモデル<span class="pen">自由記入</span></h3>
+      <div class="editable free" contenteditable="true" data-key="rolemodel" data-ph="手本にしたい人と、その人の“何を”真似るか（例：◯◯さん｜断られても表情を変えない・沈黙の使い方・相手の困りごとを先に聞く）…"></div>
+    </div>
+
+    <button class="mreset" id="mentalReset">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      初期内容に戻す
+    </button>
+  </section>
+
+  <div class="reminder">
+    <div class="r-k">鉄則</div>
+    <p>聞く前に喋らない（②）。握らずに帰らない（⑥）。<br>購買に<b>安全</b>を、現場に<b>コスト</b>を語った瞬間、話は噛み合わない。<br>予算は<b>期中でなく編成期</b>に、運営費でなく<b>積立</b>を、計画とセットで狙う。</p>
+  </div>
+  <div class="foot">商談キット：台本 ／ リスク対比 ／ 役割別早見表 ／ 予算カレンダー ／ メンタル</div>
+</div>
+
+<div class="toast" id="toast"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>保存しました</div>
+
+<div class="reset-bar">
+  <button class="reset" id="resetBtn">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+    チェックをリセット
+  </button>
+</div>
+
+<script>
+const chev='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+const check='<svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>';
+
+/* ---- SCRIPT data ---- */
+const SCRIPT=[
+ {n:"①",ja:"ポジショニング",sub:"認識合わせ",en:"Positioning",key:false,aim:"いきなり売り込まない。「同じ売る側の仲間」として横に並ぶ。",
+  lines:["「最近◯◯病院さんとかどうですか、ベッドの動き」","「うちは修理で入ることが多いんですけど、御社が普段どう回ってるか一回ちゃんと聞きたくて」"],
+  note:"こちらが教えてもらう姿勢。引き出す前の地ならし。"},
+ {n:"②",ja:"ディスカバリング",sub:"困りごとを引き出す",en:"Discovering",key:true,aim:"販売店“自身”の痛みを言わせる。こちらが言うと押し売りになる。",
+  lines:["「新規でベッド納めた後、定期訪問のきっかけって作りにくくないですか？」","「買い替えの話、向こうから来るまで待ちになってません？」","「他社に保守ごと取られたケース、過去あります？」"],
+  note:"「訪問の口実がない」「提案する理由がない」「気づいたら他社」を相手の口から出させる。"},
+ {n:"③",ja:"ビルディング",sub:"重要性に気づかせる",en:"Building",key:false,aim:"今のままの“取りこぼし”を相手に実感させる。",
+  lines:["「導入7〜8年のベッド、モーターやリモコンが寿命なんですよ。御社の客先にもかなり眠ってます」","「壊れてから動くと、その時に他社が入ってたら買い替えごと持っていかれますよね」"],
+  note:"「先に動けば自分の案件、待てば他社の案件」の対比をはっきりさせる。"},
+ {n:"④",ja:"プレゼンティング",sub:"提案",en:"Presenting",key:false,aim:"ラウンドを「御社のための営業ツール」として出す。自社の都合で語らない。",
+  lines:["「うちの修理データから、御社の客先で“次に壊れそうなベッド”をリスト化して渡します」","「それを口実に御社が訪問できる。点検と部品交換はうちが裏で実働します」","「出た案件の部品・買い替えは御社の数字。窓口は御社、汗はうち、でどうですか」"],
+  note:""},
+ {n:"⑤",ja:"リゾルビング",sub:"懸念をつぶす",en:"Resolving",key:false,aim:"反論は押し返さず、受けて解く。想定3つに先回り。",
+  obj:[["客を取られない？","窓口は常に御社。うちが直接契約することはない、と最初に約束します。"],["手間が増える？","リスト作成も実働もうち。御社は渡して訪問するだけ。"],["純正で価格負けする件は？","「責任と院内工数」で土俵をずらす説明をこっちで用意します。"]]},
+ {n:"⑥",ja:"セキュアリング",sub:"次の行動を握る",en:"Securing",key:true,aim:"いい話で終わらせない。具体的な次の一手を必ず確約する。",
+  lines:["「まず1施設だけ、試しにリスト作って一緒に回りませんか。来週どこか半日もらえます？」","「対象施設、御社で1〜2件挙げてもらえます？」"],
+  note:"日付 or 対象施設、どちらか一つは必ずその場で決める。"}
+];
+
+/* ---- ROLE data ---- */
+const ROLE=[
+ {emoji:"🧾",name:"購買担当者",axis:"コスト削減",type:"止める人",color:"var(--amber)",
+  worry:["「なぜ高い純正を買ってるのか」と上に詰められること","相見積もりで純正が高いと自分の評価に直結","時間軸は今期・この発注。安全の話には響きにくい"],
+  card:["“高い純正を上に説明するための弾”を渡す","責任の所在／監査で説明できる／院内工数込みのトータルコスト","→ 武器を渡せば、純正を守る側に回る"],
+  ng:"いきなり「入居者の命が」と安全リスクを語ること。軸が違い、説教に聞こえる。"},
+ {emoji:"🏢",name:"事務長",axis:"経営・リスク管理",type:"通す人",color:"var(--pine)",
+  worry:["単価より「起きたら困ること」","事故＋『安物を使っていた』が訴訟・報道・行政対応＝経営責任","過剰品質でも怒られる","欲しいのは“何かあっても説明できる状態”"],
+  card:["円で見せるリスク（数千円 vs 百万円＋余命）","責任の外部移転（選定・施工・不具合をうちが引き受ける）","→ 定量化すると動く。実質のキーマン"],
+  ng:"「とにかく安心です」の感情論。数字がないと動かない。"},
+ {emoji:"🏥",name:"施設長 ／ 院長",axis:"入居者の安全・評判・職員",type:"通す人",color:"var(--pine)",
+  worry:["入居者の命・家族対応・施設の信用","実地指導での指摘、職員の離職","『うちで骨折事故』が最も避けたい","コストは二の次（無限ではない）"],
+  card:["入居者の安全と家族への説明責任","職員の負担軽減","『ちゃんとやっている施設』というブランド","→ ミッションと評判で動く"],
+  ng:"細かい単価交渉や部品スペックの深掘り。話が小さく見えて関心を失う。"},
+ {emoji:"🩺",name:"看護師・介護職（現場）",axis:"安全に・ラクに・自分の責任にしない",type:"声で押す人",color:"var(--clay)",
+  worry:["移乗時にベッドが動く恐怖。患者を抱えた一番危ない瞬間にヒヤッ","転倒事故を『見守り不十分』と現場の過失にされる不安","選定・手配・不具合対応まで回る手間。本業を削られる","決定権はないが『あのベッド危ない』の一言が上を動かす"],
+  card:["移乗時に動かない安心（ロックの信頼性に絞る）","不具合は全部うちが引き取る＝あなたの手間ゼロ","事故時はあなたの過失でなく設備の管理記録で守られる","→ 拾えば純正の味方として上に声を上げてくれる"],
+  ng:"コストや経営の話。『現場でしっかり見守れば』は責任転嫁に聞こえ反発を買う。"},
+ {emoji:"🤝",name:"生活相談員（相談員・SW）",axis:"入居者・家族の生活と施設内の調整",type:"声で押す＋ハブ",color:"#2b7a8c",
+  worry:["入居者の状態変化（拘縮・体重・褥瘡リスク）にベッドが合っていない","家族から『もっと安全に』と求められ、苦情・ヒヤリハットの矢面に立つ","現場・家族・上層・外部をつなぐ調整役で板挟み"],
+  card:["入居者の状態に合わせた機種選定＋家族への説明材料を渡す","『ちゃんとした物を入れた』と家族に言える後ろ盾になる","→ 情報を上に流すハブ。信頼されると施設長・事務長への話が早い"],
+  ng:"部品単価やスペックの細部に終始すること。関心は“入居者と家族”。話が噛み合わない。"},
+ {emoji:"🦽",name:"作業療法士・理学療法士（OT／PT）",axis:"入居者の機能・安全な動作・自立",type:"見抜く＋声で押す",color:"#5a6b3f",
+  worry:["移乗・離床時の事故リスク","不適切なベッドで拘縮・褥瘡が進む","ベッドの高さ・背上げ・ロックが動作と安全に直結","職員の介助負担（腰痛）"],
+  card:["移乗時に動かない安心＋低床・機能の適合をリハ観点で語る","『この機能が自立と安全に効く』を専門家として一緒に裏づけ","→ OTの『安全上これが必要』は購買のコスト論を上から黙らせる"],
+  ng:"機能を盛る・断定すること。専門家なので誇張は一発で見抜かれる。対等に専門語で話す。"},
+ {emoji:"🔧",name:"機器管理責任者（臨床工学技士・用度）",axis:"適合・トレーサビリティ",type:"見抜く人",color:"var(--slate)",
+  worry:["汎用品の適合確認、本当に大丈夫か","事故時に機器の管理記録を出せるか","技術で判断する層。曖昧・誇張をすぐ見抜く"],
+  card:["正直に、責任・トレーサビリティ・記録の話をする","機能で盛らず、純正＋自社施工の“記録が残る”価値を提示","→ 誠実さが武器。ここで信用されると全体が通る"],
+  ng:"『汎用は品質が劣る』と機能で断定。盛った瞬間に見抜かれ全体の信用を失う。"}
+];
+
+/* ---- facility (end-user) script ---- */
+const SCRIPT_END=[
+ {n:"①",ja:"ポジショニング",sub:"認識合わせ",en:"Positioning",key:false,aim:"「売りに来た業者」でなく「ベッドの安全と責任を引き受けるパートナー」として立つ。最初に相手の役割＝軸を見極める（→役割別タブ）。",
+  lines:["「御施設のベッド、点検・修理の窓口は今どちらですか？」","「うちは“壊れてから直す”でなく、壊れる前に計画的に回る形をやってまして」"],
+  note:"相手が事務長ならリスク・説明、現場なら手間・移乗、と最初の一言を変える。"},
+ {n:"②",ja:"ディスカバリング",sub:"困りごとを引き出す",en:"Discovering",key:true,aim:"今のやり方の痛みを相手の口から。役割で問いを変える。",
+  lines:["<span class=\"rl\">事務長・購買</span>「更新や修理、いつ・どれを直すか計画的に把握できてます？ 突発故障で予算が読めない、ってないですか？」","<span class=\"rl\">看護・介護</span>「移乗のとき、ベッドが動いてヒヤッとしたこと、ないですか？」","<span class=\"rl\">看護・介護</span>「不具合のたびに手配や立ち会いで時間を取られてません？」","<span class=\"rl\">相談員・OT</span>「入居者さんの状態にベッドが合ってない場面、ありません？ 家族から安全面で言われること、あります？」"],
+  note:"「いつ壊れるか読めない」「移乗が怖い」「手間がかかる」「説明しづらい」を言わせる。"},
+ {n:"③",ja:"ビルディング",sub:"重要性に気づかせる",en:"Building",key:false,aim:"今のままの“見えないコスト”を実感させる。盛らず一点で。",
+  lines:["「壊れてから動くと費用も時期も読めない。先に計画で回せば予算化でき、突発も消えます」","「事故で一番多いのが移乗時。そこでロックが甘いと、数千円の差が賠償と入居者さんの余命の話になります」","「いざという時、“誰がどう選んで点検したか”を説明できる記録があるか。汎用品を自前手配だと、そこが空白になります」"],
+  note:"「読めない・危ない・説明できない」が今のリスクだと相手に言わせる。"},
+ {n:"④",ja:"プレゼンティング",sub:"提案",en:"Presenting",key:false,aim:"ラウンドを「施設の負担を肩代わりするしくみ」として。相手の軸のカードで（→役割別タブ）。",
+  lines:["「定期的にうちが回って点検し、“次に交換が要るベッド”を一覧でお渡しします」","「修理・買い替えはうちが責任を持って施工。選定から記録まで残り、家族にも監査にも説明できます」","<span class=\"rl\">事務長・施設長</span>「そのリストはそのまま御施設の長期修繕計画になります。予算化の根拠に使えます」","<span class=\"rl\">現場・OT</span>「不具合は全部うちが引き取る＝手間ゼロ。状態に合った機種も一緒に選びます」"],
+  note:""},
+ {n:"⑤",ja:"リゾルビング",sub:"懸念をつぶす",en:"Resolving",key:false,aim:"想定3つに先回り。受けて解く。",
+  obj:[["純正は高い","部品単体でなく、責任の肩代わりと院内の手間込みで見る。汎用＋自前手配の“見えない工数と空白の責任”が消える。"],["予算がない","日常の修理予算でなく、設備更新・修繕として計画に乗せる話。次の編成期（秋〜冬）から逆算（→予算タブ）。"],["今のままで困ってない","困ってからだと時期も費用も他社任せ。移乗事故は“起きてから”では遅い。"]]},
+ {n:"⑥",ja:"セキュアリング",sub:"次の行動を握る",en:"Securing",key:true,aim:"具体的な次の一手を必ず確約する。",
+  lines:["「まず1フロアだけ、試しに点検して“次に危ないベッド”の一覧を出させてください。来週どこか半日いただけます？」","「導入7〜8年の棟はどちらですか？ そこから絞りましょう」","「予算に乗せるなら、御施設の編成はいつ頃です？ 逆算して資料を用意します」"],
+  note:"点検日・対象棟・予算時期のどれか一つは必ずその場で決める。"}
+];
+
+/* build script accordions (dealer + facility) */
+function buildScriptAcc(data,container){
+  data.forEach((s,i)=>{
+    let body=s.aim?`<div class="aim"><span class="lbl">狙い</span><span>${s.aim}</span></div>`:'';
+    if(s.lines){body+='<ul class="lines">'+s.lines.map(t=>`<li class="line"><span class="box">${check}</span><span class="txt">${t}</span></li>`).join('')+'</ul>';}
+    if(s.obj){body+='<div class="obj">'+s.obj.map(o=>`<div class="row"><div class="q">${o[0]}</div><div class="a">${o[1]}</div></div>`).join('')+'</div>';}
+    if(s.note)body+=`<div class="note"><span class="ar">→</span><span>${s.note}</span></div>`;
+    const el=document.createElement('div');el.className='item'+(s.key?' key':'')+(i===1?' open':'');
+    el.innerHTML=`<div class="i-head"><div class="num">${s.n}</div><div class="i-titles"><div class="t-ja">${s.ja}<span class="small">｜${s.sub}</span></div><div class="t-en">${s.en}</div></div>${s.key?'<span class="badge">要</span>':''}${chev}</div><div class="panel"><div class="panel-in">${body}</div></div>`;
+    container.appendChild(el);
+    bindAcc(el);
+  });
+}
+const sAcc=document.getElementById('scriptAcc');
+const sAccEnd=document.getElementById('scriptAccEnd');
+buildScriptAcc(SCRIPT,sAcc);
+buildScriptAcc(SCRIPT_END,sAccEnd);
+
+/* build role accordion */
+const rAcc=document.getElementById('roleAcc');
+ROLE.forEach((p,i)=>{
+  const worry=p.worry.map(w=>`<li>${w}</li>`).join('');
+  const cardL=p.card.map(c=>`<li>${c}</li>`).join('');
+  const el=document.createElement('div');el.className='item person'+(i===0?' open':'');
+  el.style.borderLeftColor=p.color;
+  el.innerHTML=`<div class="i-head"><div class="p-emoji">${p.emoji}</div><div class="i-titles"><div class="p-name">${p.name}</div><div class="p-axis">軸：<b>${p.axis}</b></div></div><span class="r-badge" style="background:${p.color}">${p.type}</span>${chev}</div>
+    <div class="panel"><div class="panel-in">
+      <div class="block b-worry"><span class="b-lbl">悩んでいること</span><ul class="pts">${worry}</ul></div>
+      <div class="block b-card"><span class="b-lbl">切るカード</span><ul class="pts">${cardL}</ul></div>
+      <div class="block b-ng"><span class="b-lbl">NGワード</span><div class="ng">${p.ng}</div></div>
+    </div></div>`;
+  rAcc.appendChild(el);
+  bindAcc(el);
+});
+
+function bindAcc(el){
+  const head=el.querySelector('.i-head'),panel=el.querySelector('.panel');
+  head.addEventListener('click',()=>{el.classList.toggle('open');setMax(panel,el.classList.contains('open'));});
+}
+function setMax(panel,open){panel.style.maxHeight=open?panel.scrollHeight+'px':'0';}
+function refreshOpen(view){view.querySelectorAll('.item.open .panel').forEach(p=>setMax(p,true));}
+
+/* tabs */
+const tabs=document.querySelectorAll('.tab'),views={script:document.getElementById('v-script'),risk:document.getElementById('v-risk'),role:document.getElementById('v-role'),budget:document.getElementById('v-budget'),mental:document.getElementById('v-mental')};
+const resetBtn=document.getElementById('resetBtn');
+function showView(v){
+  tabs.forEach(t=>t.classList.toggle('active',t.dataset.v===v));
+  Object.entries(views).forEach(([k,el])=>el.classList.toggle('active',k===v));
+  requestAnimationFrame(()=>refreshOpen(views[v]));
+  resetBtn.classList.toggle('show',v==='script');
+}
+tabs.forEach(t=>t.addEventListener('click',()=>showView(t.dataset.v)));
+
+/* script audience toggle */
+const seg=document.getElementById('scriptSeg');
+function showScript(m){
+  seg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+  sAcc.style.display = m==='dealer'?'flex':'none';
+  sAccEnd.style.display = m==='end'?'flex':'none';
+  const c = m==='dealer'?sAcc:sAccEnd;
+  requestAnimationFrame(()=>c.querySelectorAll('.item.open .panel').forEach(p=>setMax(p,true)));
+}
+seg.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>showScript(b.dataset.m)));
+
+/* checkable lines */
+function bindLines(){
+  document.querySelectorAll('#v-script li.line').forEach(l=>{
+    l.addEventListener('click',()=>{l.classList.toggle('done');});
+  });
+}
+bindLines();
+resetBtn.addEventListener('click',()=>{document.querySelectorAll('#v-script li.line.done').forEach(l=>l.classList.remove('done'));});
+
+/* mental tab: editable + auto-save */
+const toast=document.getElementById('toast');
+let toastT;
+function showToast(msg){toast.childNodes[1]&&(toast.lastChild.textContent=msg||'保存しました');toast.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>toast.classList.remove('show'),1400);}
+const editables=document.querySelectorAll('.editable[data-key]');
+const defaults={};
+editables.forEach(el=>{
+  const key='mental:'+el.dataset.key;
+  defaults[el.dataset.key]=el.innerHTML;
+  // load saved (best-effort; degrades to session-only if storage unavailable)
+  (async()=>{try{const r=await window.storage.get(key);if(r&&r.value!=null)el.innerHTML=r.value;}catch(e){}})();
+  let st;
+  el.addEventListener('input',()=>{
+    clearTimeout(st);
+    st=setTimeout(async()=>{try{await window.storage.set(key,el.innerHTML);showToast('保存しました');}catch(e){showToast('この画面では一時保存のみ');}},500);
+  });
+});
+document.getElementById('mentalReset').addEventListener('click',async()=>{
+  editables.forEach(async el=>{
+    el.innerHTML=defaults[el.dataset.key]||'';
+    try{await window.storage.delete('mental:'+el.dataset.key);}catch(e){}
+  });
+  showToast('初期内容に戻しました');
+});
+
+/* init */
+requestAnimationFrame(()=>{refreshOpen(views.script);resetBtn.classList.add('show');});
+</script>
+</body>
+</html>
